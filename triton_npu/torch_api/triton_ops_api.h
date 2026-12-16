@@ -197,4 +197,8 @@ npu_split_rmsnorm_rope(torch::Tensor& input,
                        const std::optional<torch::Tensor>& k_bias = std::nullopt,
                        bool bias = false);
 
+torch::Tensor npu_token_slot_address_translation(const torch::Tensor& slots,
+                                                 const torch::Tensor& mapping,
+                                                 int64_t block_size);
+
 }  // namespace xllm::kernel::npu

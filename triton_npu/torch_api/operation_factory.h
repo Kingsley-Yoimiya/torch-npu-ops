@@ -35,6 +35,14 @@ class OperationFactory final {
     return get_or_create<L2NormFwdOp>("l2norm_fwd_kernel2_loop");
   }
 
+  TokenSlotTranslateOp& token_slot_translate() {
+    return get_or_create<TokenSlotTranslateOp>("token_slot_translate_kernel");
+  }
+
+  TokenSlotIndicesOp& token_slot_indices() {
+    return get_or_create<TokenSlotIndicesOp>("token_slot_indices_kernel");
+  }
+
   RopeInplaceOp& rope_inplace() {
     // input param is key for OperationFactory
     return get_or_create<RopeInplaceOp>("rope_inplace_kernel");

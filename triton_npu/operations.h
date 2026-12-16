@@ -222,4 +222,14 @@ class SplitRmsnormRopeOp final : public OperationBase {
       : OperationBase(std::move(kernel_name)) {}
 };
 
+class TokenSlotTranslateOp final : public OperationBase {
+ public:
+  TokenSlotTranslateOp() : OperationBase("token_slot_translate_kernel") {}
+};
+
+class TokenSlotIndicesOp final : public OperationBase {
+ public:
+  TokenSlotIndicesOp() : OperationBase("token_slot_indices_kernel") {}
+};
+
 }  // namespace xllm::kernel::npu
