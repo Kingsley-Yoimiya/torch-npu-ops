@@ -17,6 +17,7 @@
 #include "operation_factory.h"
 #include "triton_ops_api.h"
 
+#include <torch_npu/csrc/core/npu/NPUFormat.h>
 #include <torch_npu/csrc/core/npu/NPUGuard.h>
 #include <torch_npu/csrc/core/npu/NPUStream.h>
 
@@ -37,6 +38,9 @@ void validate_tensor(const torch::Tensor& tensor, const char* name) {
               " must be on NPU");
   TORCH_CHECK(tensor.scalar_type() == torch::kInt32, name, " must be int32");
   TORCH_CHECK(tensor.is_contiguous(), name, " must be contiguous");
+  const aclFormat format =
+      static_cast<aclFormat>(at_npu::native::get_npu_format(tensor));
+  TORCH_CHECK(format == ACL_FORMAT_ND, name, " must use ND storage format");
 }
 
 int32_t cdiv(int64_t a, int64_t b) {
