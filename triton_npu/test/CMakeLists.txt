@@ -172,3 +172,19 @@ target_compile_definitions(fused_qkvzba_split_reshape_test PRIVATE
 target_compile_definitions(split_rmsnorm_rope_test PRIVATE
   TEST_BINARY_DIR="${BINARY_DIR}"
 )
+cc_test(
+  NAME
+    token_slot_address_translation_test
+  SRCS
+    triton_token_slot_address_translation_test.cpp
+  DEPS
+    GTest::gtest
+    GTest::gtest_main
+    triton_adapter
+    torch
+    torch_npu
+)
+
+target_compile_definitions(token_slot_address_translation_test PRIVATE
+  TEST_BINARY_DIR="${BINARY_DIR}"
+)

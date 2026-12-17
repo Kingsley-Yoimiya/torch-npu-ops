@@ -31,6 +31,7 @@ set(TRITON_NPU_API_SRCS
   triton_npu/torch_api/npu_triton_chunk_gated_delta_rule.cpp
   triton_npu/torch_api/npu_triton_fused_qkvzba_split_reshape.cpp
   triton_npu/torch_api/npu_triton_split_rmsnorm_rope.cpp
+  triton_npu/torch_api/npu_triton_token_slot_address_translation.cpp
 )
 
 cc_library(
