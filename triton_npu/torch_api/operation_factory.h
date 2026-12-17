@@ -35,6 +35,10 @@ class OperationFactory final {
     return get_or_create<L2NormFwdOp>("l2norm_fwd_kernel2_loop");
   }
 
+  DenseBlockTableOp& dense_block_table() {
+    return get_or_create<DenseBlockTableOp>("dense_block_table_kernel");
+  }
+
   TokenSlotTranslateOp& token_slot_translate() {
     return get_or_create<TokenSlotTranslateOp>("token_slot_translate_kernel");
   }

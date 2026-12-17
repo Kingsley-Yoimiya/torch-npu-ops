@@ -28,6 +28,11 @@ class L2NormFwdOp final : public OperationBase {
   L2NormFwdOp() : OperationBase("l2norm_fwd_kernel2_loop") {}
 };
 
+class DenseBlockTableOp final : public OperationBase {
+ public:
+  DenseBlockTableOp() : OperationBase("dense_block_table_kernel") {}
+};
+
 class RopeInplaceOp final : public OperationBase {
  public:
   RopeInplaceOp() : OperationBase("rope_inplace_kernel") {}

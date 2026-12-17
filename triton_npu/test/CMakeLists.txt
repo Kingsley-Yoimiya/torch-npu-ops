@@ -17,6 +17,23 @@ cc_test(
 
 cc_test(
   NAME
+    dense_block_table_test
+  SRCS
+    triton_dense_block_table_test.cpp
+  DEPS
+    GTest::gtest
+    GTest::gtest_main
+    triton_adapter
+    torch
+    torch_npu
+)
+
+target_compile_definitions(dense_block_table_test PRIVATE
+  TEST_BINARY_DIR="${BINARY_DIR}"
+)
+
+cc_test(
+  NAME
     rope_inplace_test
   SRCS
     triton_rope_inplace_test.cpp
